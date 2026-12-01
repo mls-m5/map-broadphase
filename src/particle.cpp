@@ -7,13 +7,14 @@
 
 #include "particle.h"
 #include <cstdlib>
-#include "draw.h"
+#include "matgui/draw.h"
+#include "paint.h"
 #include "game.h"
 #include "unit.h"
 
 const double radius = 2;
 
-using namespace MatGui;
+using namespace matgui;
 
 Particle::Particle(Game *game) :
 	_pos(rand() % 200 + 100, rand() % 200 + 100),
@@ -28,13 +29,13 @@ Particle::~Particle() {
 void Particle::draw() {
 	if (_pos.x > 0 and _pos.y > 0) {
 		if (_pos.x < 500 and _pos.y < 500) {
-			drawRect( {  _pos.x - radius, _pos.y - radius }, 0, radius * 2
-					, radius * 2, DrawStyle::Filled);
+			drawRect(_pos.x - radius, _pos.y - radius, radius * 2
+					, radius * 2, &fillPaint());
 		}
 	}
 
 	if (_target) {
-		drawLine(_pos.x, _pos.y, _target->pos().x, _target->pos().y);
+		drawLine(_pos.x, _pos.y, _target->pos().x, _target->pos().y, &linePaint());
 	}
 }
 

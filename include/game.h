@@ -8,13 +8,13 @@
 
 #pragma once
 #include "broadphase.h"
-#include "view.h"
+#include "matgui/view.h"
 #include "particle.h"
 
 #include <list>
 #include <memory>
 
-class Game : public MatGui::View {
+class Game : public matgui::View {
 public:
 	friend class Unit;
 
@@ -30,7 +30,7 @@ public:
 
 	void buttonClicked();
 
-	void viewClicked(MatGui::View::PointerArgument arg);
+	void viewClicked(matgui::View::PointerArgument arg);
 
 
 	//Called from layout

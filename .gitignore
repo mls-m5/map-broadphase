@@ -4,3 +4,6 @@
 
 *.depend
 *-test
+
+build/
+build-web/

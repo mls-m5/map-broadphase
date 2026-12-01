@@ -6,12 +6,13 @@
  */
 
 #include <roamingbroadphase.h>
-#include "draw.h"
+#include "matgui/draw.h"
+#include "paint.h"
 #include "unit.h"
 #include <limits>
 #include <cstdlib>
 
-using namespace MatGui;
+using namespace matgui;
 
 RoamingBroadphase::RoamingBroadphase() {
 	for (int i = 0; i < 20; ++i) {
@@ -69,7 +70,7 @@ Unit* RoamingBroadphase::getNearest(Vec &p, double limit) {
 }
 
 void PartSpace::draw() {
-	MatGui::drawElipse(_pos.x - _radius, _pos.y - _radius, 0, _radius * 2, _radius * 2, DrawStyle::Lines);
+	matgui::drawEllipse(_pos.x - _radius, _pos.y - _radius, _radius * 2, _radius * 2, &linePaint());
 }
 
 Unit* PartSpace::getNearest(Vec &p, double limit, double *returnDistance) {

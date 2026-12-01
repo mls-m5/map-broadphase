@@ -6,13 +6,13 @@
  */
 
 #include <game.h>
-#include "matsig.h"
+#include "matgui/matsig.h"
 #include "unit.h"
 #include "particle.h"
 #include "roamingbroadphase.h"
 #include "linearbroadphase.h"
 
-using namespace MatGui;
+using namespace matgui;
 using namespace std;
 
 Game::Game() {

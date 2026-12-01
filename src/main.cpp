@@ -8,10 +8,10 @@
 
 #include <game.h>
 #include <roamingbroadphase.h>
-#include "application.h"
-#include "window.h"
-#include "draw.h"
-#include "texture.h"
+#include "matgui/application.h"
+#include "matgui/window.h"
+#include "matgui/draw.h"
+#include "matgui/texture.h"
 
 #include <iostream>
 #include <list>
@@ -19,21 +19,22 @@
 
 #include "unit.h"
 
-using namespace MatGui;
+using namespace matgui;
 using namespace std;
 
 
 
 
 int main(int argc, char**argv) {
-	Application app(argc, argv);
+	static Application app(argc, argv);
+	Application::ContinuousUpdates(true);
 
 	Window *window = new Window("mattias");
 	auto game = new Game;
 
-	window->addChild(game);
+	window->addChild(std::unique_ptr<View>(game));
 
-	app.frameUpdate.connect(game, &Game::frameCallback);
+	window->frameUpdate.connect(game, &Game::frameCallback);
 
 	app.mainLoop();
 
